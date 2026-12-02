@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29251f">
+  <meta name="description" content="Portfólio jornalístico de Maria Eduarda Cruvinel.">
+  <title>Maria Eduarda Cruvinel — Jornalismo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29251f;
+      --muted: #62584d;
+      --paper: #f5f0e8;
+      --paper-light: #fffdf9;
+      --clay: #8b4d35;
+      --clay-dark: #643522;
+      --olive: #55543a;
+      --line: #d9cdbc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b56b45; outline-offset: 4px; }
+    .skip-link { position: absolute; top: .5rem; left: .5rem; z-index: 20; transform: translateY(-180%); padding: .65rem 1rem; background: var(--paper-light); color: var(--ink); }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { position: sticky; top: 0; z-index: 10; background: var(--ink); color: var(--paper-light); border-bottom: 1px solid rgba(255,255,255,.14); }
+    .header-inner { width: min(calc(100% - 3rem), var(--max)); margin: auto; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .brand { text-decoration: none; display: grid; line-height: 1.15; }
+    .brand strong { font: 700 1.1rem var(--serif); letter-spacing: .02em; }
+    .brand span { margin-top: .25rem; color: #e1c9ad; font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-toggle { display: none; border: 1px solid #bba991; border-radius: 2px; padding: .55rem .8rem; background: transparent; color: inherit; font: inherit; }
+    .main-nav ul { display: flex; gap: clamp(1rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
+    .main-nav a { color: #f8f2e8; font-size: .9rem; text-decoration: none; }
+    .main-nav a:hover { color: #e0b28f; }
+    .hero { position: relative; overflow: hidden; background-color: #eee8dc; background-image: repeating-linear-gradient(0deg, rgba(68, 54, 40, .025) 0, rgba(68, 54, 40, .025) 1px, transparent 1px, transparent 4px); color: var(--ink); border-bottom: 1px solid #b9aa94; }
+    .hero-inner { width: min(calc(100% - 3rem), 1280px); min-height: 435px; margin: auto; padding: 2.4rem 0 3.2rem; border-top: 4px double #554b3f; border-bottom: 4px double #554b3f; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .eyebrow { width: 100%; margin: 0 0 1.7rem; padding: .55rem 0; border-top: 1px solid #857965; border-bottom: 1px solid #857965; color: #554b3f; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 1200px; margin-bottom: 1.25rem; font: 700 clamp(3.2rem, 9vw, 8.5rem)/.87 var(--serif); letter-spacing: -.055em; text-transform: uppercase; }
+    .hero-title { max-width: 900px; margin: 0; font: 500 clamp(1.08rem, 2.25vw, 1.65rem)/1.4 var(--serif); letter-spacing: 0; }
+    .hero-note { max-width: 850px; margin: .7rem 0 0; color: #554b3f; font: 1rem/1.6 var(--serif); }
+    .wrap { width: min(calc(100% - 3rem), var(--max)); margin: auto; }
+    section { padding: 5.5rem 0; }
+    .section-head { display: grid; grid-template-columns: 1fr; gap: 0; align-items: start; margin-bottom: 2rem; }
+    h2 { margin-bottom: .6rem; font: 500 clamp(2.1rem, 4vw, 3.35rem)/1.1 var(--serif); letter-spacing: -.025em; }
+    .section-intro { max-width: 650px; margin-bottom: 0; color: var(--muted); }
+    .about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); gap: 4rem; align-items: start; }
+    .about-copy { max-width: 680px; color: #494238; font: 1.05rem/1.85 var(--serif); }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-facts { border-top: 1px solid var(--line); }
+    .fact { display: grid; grid-template-columns: 105px 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .fact dt { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .fact dd { margin: 0; font-size: .95rem; }
+    .works { background: var(--paper-light); }
+    .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+    .work-card { overflow: hidden; background: #f7f2e9; border: 1px solid var(--line); }
+    .magazine-card { max-width: 540px; }
+    .work-image-link { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #d6c8b5; }
+    .work-image-link img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .work-image-link img.contain { object-fit: contain; }
+    .magazine-cover { height: 100%; display: grid; place-content: center; text-align: center; background: var(--ink); color: var(--paper-light); font-family: var(--serif); }
+    .magazine-cover-kicker { color: #e1c9ad; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
+    .magazine-cover-title { display: block; margin-top: .7rem; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 500; }
+    .magazine-cover-action { margin-top: .7rem; font: .8rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+    .work-image-link:hover img { transform: scale(1.035); }
+    .image-open { position: absolute; right: .8rem; bottom: .8rem; padding: .4rem .65rem; background: var(--ink); color: white; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+    .work-content { padding: 1.4rem 1.5rem 1.5rem; }
+    .work-kind { margin: 0 0 .45rem; color: var(--clay-dark); font-size: .7rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    h3 { margin-bottom: .65rem; font: 500 1.65rem/1.15 var(--serif); }
+    .work-content > p:not(.work-kind) { margin-bottom: 1.1rem; color: var(--muted); font-size: .92rem; }
+    .text-link { display: inline-flex; align-items: center; gap: .55rem; color: var(--clay-dark); font-size: .83rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+    .text-link::after { content: "↗"; font-size: 1rem; }
+    .photo-work h3 { margin-bottom: .35rem; }
+    .photo-description { margin-bottom: 1.2rem; color: var(--muted); }
+    .photo-carousel { position: relative; }
+    .photo-track { display: flex; gap: .85rem; overflow-x: auto; padding: .25rem .15rem .9rem; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-color: #9a8067 #e7dfd3; scrollbar-width: thin; }
+    .photo-slide { flex: 0 0 calc((100% - 1.7rem) / 3); min-width: 0; margin: 0; scroll-snap-align: start; }
+    .photo-open { display: block; width: 100%; padding: 0; border: 0; background: #ddd0bf; cursor: zoom-in; }
+    .photo-slide img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .photo-lightbox { width: fit-content; max-width: 94vw; max-height: 94vh; padding: 1rem; border: 0; background: #211e19; color: #fffaf2; }
+    .photo-lightbox::backdrop { background: rgba(20, 17, 14, .88); }
+    .lightbox-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: .75rem; }
+    .lightbox-header p { margin: 0; color: #f0e7d8; font: .9rem var(--serif); }
+    .lightbox-close { min-width: 2.5rem; min-height: 2.5rem; border: 1px solid #ded2c1; background: transparent; color: white; font: 1.25rem var(--sans); cursor: pointer; }
+    .photo-lightbox img { display: block; max-width: calc(94vw - 2rem); max-height: calc(86vh - 4rem); margin: auto; object-fit: contain; }
+    .experience-groups { display: grid; gap: 3rem; }
+    .experience-group { padding-top: 1.6rem; border-top: 1px solid var(--line); }
+    .experience-group h3 { margin-bottom: 1rem; }
+    .experience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .experience-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .9rem; }
+    .gallery-buttons { display: flex; gap: .55rem; }
+    .gallery-button { min-width: 2.9rem; min-height: 2.9rem; border: 1px solid #93836d; background: transparent; color: var(--ink); font: 1.3rem var(--sans); cursor: pointer; }
+    .gallery-button:hover:not(:disabled) { background: var(--ink); color: var(--paper-light); }
+    .gallery-button:disabled { opacity: .4; cursor: not-allowed; }
+    .gallery-count { margin: 0; color: var(--muted); font-size: .85rem; }
+    .skills-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 4rem; }
+    .skills-layout .section-head { margin-bottom: 0; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: .65rem; align-content: start; }
+    .skill-list span { padding: .65rem .9rem; border: 1px solid #bcae99; color: #40392f; font: .9rem var(--serif); }
+    .contact { background: var(--olive); color: #fffaf2; }
+    .contact .section-intro { color: #eee4d5; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-left: 86px; padding: 1.7rem 0 0; border-top: 1px solid rgba(255,255,255,.35); }
+    .contact-panel p { margin: 0; color: #f0e7d8; }
+    .contact-link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .65rem; padding: .8rem 1.1rem; border: 1px solid #f0e7d8; color: #fffaf2; font-weight: 700; text-decoration: none; }
+    .contact-link:hover { background: #fffaf2; color: var(--olive); }
+    footer { padding: 1.5rem 0; background: var(--ink); color: #ded2c1; font-size: .78rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 1rem; }
+    @media (max-width: 760px) {
+      .header-inner { width: min(calc(100% - 2rem), var(--max)); min-height: 68px; flex-wrap: wrap; gap: 0; padding: .7rem 0; }
+      .nav-toggle { display: inline-block; }
+      .main-nav { display: none; flex-basis: 100%; padding: .9rem 0 .3rem; }
+      .main-nav.is-open { display: block; }
+      .main-nav ul { flex-direction: column; gap: 0; }
+      .main-nav a { display: block; padding: .65rem 0; }
+      .hero-inner, .wrap { width: min(calc(100% - 2rem), var(--max)); }
+      .hero-inner { min-height: 350px; padding: 4.2rem 0; }
+      section { padding: 4rem 0; }
+      .about, .skills-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .about-copy { font-size: 1.2rem; }
+      .work-grid { grid-template-columns: 1fr; }
+      .photo-slide { flex-basis: min(78%, 380px); }
+      .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-panel { margin-left: 0; align-items: flex-start; flex-direction: column; gap: 1.2rem; }
+    }
+    @media (max-width: 420px) {
+      .section-head { grid-template-columns: 1fr; gap: 0; }
+      .fact { grid-template-columns: 82px 1fr; gap: .5rem; }
+      .work-content { padding: 1.15rem; }
+      footer .wrap { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" id="inicio">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Maria Eduarda Cruvinel, início">
+        <strong>Maria Eduarda Cruvinel</strong>
+        <span>Jornalismo</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="main-nav" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#trabalhos">Trabalhos</a></li>
+          <li><a href="#revista">Revista</a></li>
+          <li><a href="#experiencias">Experiências</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="hero-inner">
+        <p class="eyebrow">Portfólio de Jornalismo</p>
+        <h1 id="titulo-principal">Maria Eduarda<br>Cruvinel</h1>
+        <p class="hero-title">Estudante de Jornalismo na ESPM-SP.</p>
+      </div>
+    </section>
+
+    <section id="sobre" aria-labelledby="sobre-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2 id="sobre-titulo">Sobre</h2></div>
+        </div>
+        <div class="about">
+          <div class="about-copy">
+            <p>Sou estudante do 4º semestre de Jornalismo na ESPM-SP (2025–2028) e tenho experiência multimídia em redação, áudio, vídeo, fotografia, redes sociais e design (InDesign e Photoshop). Já atuei na cobertura da COP30, do EducaWeek e de eventos culturais como SPFW, Iguatemi Talks, Bienal e SP-ARTE, além de produzir conteúdos para veículos como Record, TV Futura, Rádio CBN e revista <em>Plural</em>. Sou proativa, tenho liderança em trabalhos em grupo, inglês fluente (C1) e espanhol intermediário (B1).</p>
+          </div>
+          <dl class="about-facts">
+            <div class="fact"><dt>Graduação</dt><dd>Jornalismo — ESPM, 2025–2028</dd></div>
+            <div class="fact"><dt>Ensino médio</dt><dd>Colégio Notre Dame de Campinas, 2011–2024</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="works" id="trabalhos" aria-labelledby="trabalhos-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2 id="trabalhos-titulo">Trabalhos publicados</h2><p class="section-intro">Uma seleção de reportagens e produções. Selecione a imagem para abrir o clipping em uma nova aba.</p></div>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <a class="work-image-link" href="https://jornalismosp.espm.edu.br/engolindo-a-pilula-como-o-movimento-redpill-ganhou-espaco-entre-jovens-brasileiros/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Grande Reportagem em uma nova aba">
+              <img src="referencias/clipping/grande-reportagem.png" alt="Captura da reportagem Engolindo a pílula: Como o movimento redpill ganhou espaço entre jovens brasileiros, no Portal de Jornalismo ESPM" loading="lazy">
+              <span class="image-open" aria-hidden="true">Abrir clipping ↗</span>
+            </a>
+            <div class="work-content"><p class="work-kind">Grande Reportagem</p><h3>Engolindo a pílula</h3><p>Reportagem sobre como o movimento redpill ganhou espaço entre jovens brasileiros. Trabalho realizado na disciplina de Grande Reportagem.</p><a class="text-link" href="https://jornalismosp.espm.edu.br/engolindo-a-pilula-como-o-movimento-redpill-ganhou-espaco-entre-jovens-brasileiros/" target="_blank" rel="noopener noreferrer">Ler reportagem</a></div>
+          </article>
+          <article class="work-card">
+            <a class="work-image-link" href="https://open.spotify.com/show/033rZmJ0qPkNspY7MLDxJb?si=onomB5o4SxKMuNkzy9viLQ&amp;nd=1&amp;dlsi=7eccde1a8fe14fae" target="_blank" rel="noopener noreferrer" aria-label="Abrir podcast Herança Vestida no Spotify em uma nova aba">
+              <img class="contain" src="referencias/clipping/podcast-spotify.png" alt="Arte do podcast Herança Vestida, com o nome Maria Eduarda Cruvinel" loading="lazy">
+              <span class="image-open" aria-hidden="true">Abrir clipping ↗</span>
+            </a>
+            <div class="work-content"><p class="work-kind">Podcast · Spotify</p><h3>Herança Vestida</h3><p>Podcast sobre moda latina como história, tradição, identidade e estilo.</p><a class="text-link" href="https://open.spotify.com/show/033rZmJ0qPkNspY7MLDxJb?si=onomB5o4SxKMuNkzy9viLQ&amp;nd=1&amp;dlsi=7eccde1a8fe14fae" target="_blank" rel="noopener noreferrer">Ouvir no Spotify</a></div>
+          </article>
+          <article class="work-card">
+            <a class="work-image-link" href="https://jornalismosp.espm.edu.br/universidade-no-ar-trabalho-e-proposito/" target="_blank" rel="noopener noreferrer" aria-label="Abrir reportagem Universidade no Ar: Trabalho e propósito em uma nova aba">
+              <img class="contain" src="referencias/clipping/captura-de-tela-2026-11-24-as-12.02.03.png" alt="Captura de reportagem do Portal de Jornalismo ESPM" loading="lazy">
+              <span class="image-open" aria-hidden="true">Abrir clipping ↗</span>
+            </a>
+            <div class="work-content"><p class="work-kind">Reportagem · Rádio CBN</p><h3>Universidade no Ar: Trabalho e propósito</h3><p>Reportagem para o quadro Universidade no Ar, da Rádio CBN.</p><a class="text-link" href="https://jornalismosp.espm.edu.br/universidade-no-ar-trabalho-e-proposito/" target="_blank" rel="noopener noreferrer">Ouvir reportagem</a></div>
+          </article>
+          <article class="work-card">
+            <a class="work-image-link" href="https://revistaplural.espm.edu.br/?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafEukiyfeDuyMh6z3T23DO52WSpKQ3NzDKd5mCtCsE9jQ3rP5paqX8gn9v2QQ_aem_DljwzL4yHOdKddkiXwfZLA" target="_blank" rel="noopener noreferrer" aria-label="Abrir Revista Plural em uma nova aba">
+              <img src="referencias/clipping/revista-plural.png" alt="Capa da Revista Plural com a chamada Todos querem ser latinos e uma fotografia diante de uma bandeira do Brasil" loading="lazy">
+              <span class="image-open" aria-hidden="true">Abrir clipping ↗</span>
+            </a>
+            <div class="work-content"><p class="work-kind">Revista Plural</p><h3>Todos querem ser latinos</h3><p>O orgulho latino-americano é tendência ou produto? Do reggaeton às passarelas, o mundo descobriu a América Latina.</p><a class="text-link" href="https://revistaplural.espm.edu.br/?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafEukiyfeDuyMh6z3T23DO52WSpKQ3NzDKd5mCtCsE9jQ3rP5paqX8gn9v2QQ_aem_DljwzL4yHOdKddkiXwfZLA" target="_blank" rel="noopener noreferrer">Visitar a revista</a></div>
+          </article>
+        </div>
+        <section class="works" id="revista" aria-labelledby="revista-titulo">
+          <div class="wrap">
+            <div class="section-head">
+              <div><h2 id="revista-titulo">Revista</h2><p class="section-intro">Projeto editorial realizado no InDesign.</p></div>
+            </div>
+            <article class="work-card magazine-card">
+              <a class="work-image-link" href="referencias/luminne.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir revista Luminne em PDF em uma nova aba">
+                <div class="magazine-cover">
+                  <span class="magazine-cover-kicker">Projeto editorial</span>
+                  <strong class="magazine-cover-title">Luminne</strong>
+                  <span class="magazine-cover-action">Abrir PDF ↗</span>
+                </div>
+              </a>
+              <div class="work-content"><p class="work-kind">Design editorial · InDesign</p><h3>Luminne</h3><p>Revista realizada no InDesign.</p><a class="text-link" href="referencias/luminne.pdf" target="_blank" rel="noopener noreferrer">Abrir revista em PDF</a></div>
+            </article>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <section id="experiencias" aria-labelledby="experiencias-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2 id="experiencias-titulo">Experiências</h2></div>
+        </div>
+        <div class="experience-groups">
+          <article class="experience-group" aria-labelledby="educaweek-titulo">
+            <h3 id="educaweek-titulo">EducaWeek</h3>
+            <p class="section-intro">Fui pela agência de jornalismo KeyPress cobrir o evento.</p>
+            <p class="section-intro">Realizei entrevistas com os participantes e produzi imagens de cobertura para as redes sociais da EducaWeek.</p>
+            <div class="experience-grid">
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/educaweek/img_4890.jpg" alt="Registro fotográfico de Maria Eduarda Cruvinel durante a EducaWeek" loading="lazy"></button>
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/educaweek/7d41067b-fcf0-45b5-b961-9ed59cf2bbac.jpg" alt="Palco do Congresso EducaWeek 2026, com poltronas e tela" loading="lazy"></button>
+            </div>
+          </article>
+          <article class="experience-group" aria-labelledby="iguatemi-titulo">
+            <h3 id="iguatemi-titulo">Iguatemi Talks</h3>
+            <p class="section-intro">Estar presente em eventos como este me colocam em contato com jornalistas e artistas que admiro muito.</p>
+            <div class="experience-grid">
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/iguatemitalks/como-e-o-olhar-de-6.png" alt="Convidada participa de uma conversa no Iguatemi Talks" loading="lazy"></button>
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/iguatemitalks/img_5794.jpg" alt="Registro fotográfico de Maria Eduarda Cruvinel no Iguatemi Talks" loading="lazy"></button>
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/iguatemitalks/447a0b48-59a2-4172-ad65-f00c7358346a-2.jpg" alt="Convidada fala ao microfone em painel Iguatemi Talks Fashion" loading="lazy"></button>
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/iguatemitalks/253aa967-514e-4aaa-b83a-13df1d6e242e-2.jpg" alt="Convidada participa de painel no Iguatemi Talks" loading="lazy"></button>
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/iguatemitalks/a99b7622-bca0-4e29-8c97-6bb5a475e444-2.jpg" alt="Convidado fala ao microfone em painel do Iguatemi Talks" loading="lazy"></button>
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/iguatemitalks/9ceb0f93-40e7-4cd2-9b7f-160020767fc4-2.jpg" alt="Registro fotográfico de painel no Iguatemi Talks" loading="lazy"></button>
+            </div>
+          </article>
+          <article class="experience-group" aria-labelledby="spfw-titulo">
+            <h3 id="spfw-titulo">SPFW Academy</h3>
+            <p class="section-intro">Ouvi palestras e desfiles que enriqueceram meu gosto por moda.</p>
+            <div class="experience-grid">
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/spfw-academy/img_5589.jpg" alt="Registro fotográfico de Maria Eduarda Cruvinel na SPFW Academy" loading="lazy"></button>
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/spfw-academy/img_5491.jpg" alt="Registro de atividade da SPFW Academy" loading="lazy"></button>
+              <button class="photo-open experience-photo" type="button" aria-haspopup="dialog"><img src="referencias/fotos-experiencias-profissionais/spfw-academy/img_5470.jpg" alt="Registro fotográfico de Maria Eduarda Cruvinel na SPFW Academy" loading="lazy"></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" aria-labelledby="galeria-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2 id="galeria-titulo">Galeria</h2><p class="section-intro">Apaixonada por fotografia e fotojornalismo, segue algumas fotos autorais.</p></div>
+        </div>
+        <div class="photo-work">
+          <p class="work-kind">Fotojornalismo</p>
+          <div class="photo-carousel" role="region" aria-roledescription="carrossel" aria-label="Fotografias de Maria Eduarda Cruvinel">
+            <div class="photo-track" id="photo-track" tabindex="0" aria-label="Galeria de fotografias; use as setas para navegar">
+              <figure class="photo-slide" role="group" aria-roledescription="slide" aria-label="1 de 7"><button class="photo-open" type="button" aria-haspopup="dialog"><img src="referencias/fotojornalismo/dsc00212.jpg" alt="Placas de trânsito e fachada de edifício em Wall Street" loading="lazy"></button></figure>
+              <figure class="photo-slide" role="group" aria-roledescription="slide" aria-label="2 de 7"><button class="photo-open" type="button" aria-haspopup="dialog"><img src="referencias/fotojornalismo/dsc00221.jpg" alt="Edifícios altos iluminados pelo sol, com bandeira dos Estados Unidos" loading="lazy"></button></figure>
+              <figure class="photo-slide" role="group" aria-roledescription="slide" aria-label="3 de 7"><button class="photo-open" type="button" aria-haspopup="dialog"><img src="referencias/fotojornalismo/dsc00219.jpg" alt="Rua urbana entre edifícios, com skyline ao fundo e lua no céu" loading="lazy"></button></figure>
+              <figure class="photo-slide" role="group" aria-roledescription="slide" aria-label="4 de 7"><button class="photo-open" type="button" aria-haspopup="dialog"><img src="referencias/fotojornalismo/dsc00230.jpg" alt="Fachadas de edifícios históricos e veículos em uma rua" loading="lazy"></button></figure>
+              <figure class="photo-slide" role="group" aria-roledescription="slide" aria-label="5 de 7"><button class="photo-open" type="button" aria-haspopup="dialog"><img src="referencias/fotojornalismo/dsc00240.jpg" alt="Igreja entre edifícios, com vendedores de rua e pedestres" loading="lazy"></button></figure>
+              <figure class="photo-slide" role="group" aria-roledescription="slide" aria-label="6 de 7"><button class="photo-open" type="button" aria-haspopup="dialog"><img src="referencias/fotojornalismo/dsc00243.jpg" alt="Arranha-céu de vidro visto de baixo contra o céu azul" loading="lazy"></button></figure>
+              <figure class="photo-slide" role="group" aria-roledescription="slide" aria-label="7 de 7"><button class="photo-open" type="button" aria-haspopup="dialog"><img src="referencias/fotojornalismo/dsc00244.jpg" alt="Praça urbana arborizada entre edifícios, sob a luz do sol" loading="lazy"></button></figure>
+            </div>
+            <div class="gallery-controls">
+              <p class="gallery-count" id="gallery-count" aria-live="polite">Fotografia 1 de 7</p>
+              <div class="gallery-buttons">
+                <button class="gallery-button" id="gallery-prev" type="button" aria-label="Fotografia anterior" disabled>‹</button>
+                <button class="gallery-button" id="gallery-next" type="button" aria-label="Próxima fotografia">›</button>
+              </div>
+            </div>
+          </div>
+          <dialog class="photo-lightbox" id="photo-lightbox" aria-labelledby="lightbox-title">
+            <div class="lightbox-header"><p id="lightbox-title">Fotografia de Maria Eduarda Cruvinel</p><button class="lightbox-close" type="button" aria-label="Fechar imagem" autofocus>×</button></div>
+            <img id="lightbox-image" src="" alt="">
+          </dialog>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" aria-labelledby="habilidades-titulo">
+      <div class="wrap skills-layout">
+        <div class="section-head">
+          <div><h2 id="habilidades-titulo">Habilidades</h2><p class="section-intro">Experiências e ferramentas mencionadas no currículo.</p></div>
+        </div>
+        <div class="skill-list" aria-label="Habilidades e experiências">
+          <span>Reportagem</span><span>Redação</span><span>Fotojornalismo</span><span>Produção de podcast</span><span>Produção audiovisual</span><span>Conteúdo multimídia</span><span>Adobe InDesign</span><span>Adobe Photoshop</span><span>Rádio CBN</span><span>Portal de Jornalismo ESPM</span><span>Revista Plural</span><span>Record</span><span>TV Futura</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contato-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2 id="contato-titulo">Contato</h2><p class="section-intro">Maria Eduarda Cruvinel</p></div>
+        </div>
+        <div class="contact-panel">
+          <p>Telefone</p>
+          <a class="contact-link" href="tel:+5519999888511" aria-label="Ligar para Maria Eduarda Cruvinel no telefone (19) 99988-8511">(19) 99988-8511 <span aria-hidden="true">↗</span></a>
+          <a class="contact-link" href="https://www.linkedin.com/in/maria-eduarda-cruvinel-38073b366/" target="_blank" rel="noopener noreferrer" aria-label="Abrir LinkedIn de Maria Eduarda Cruvinel em uma nova aba">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>Maria Eduarda Cruvinel</span><span>Portfólio de Jornalismo</span></div></footer>
+  <script>
+    const menuButton = document.querySelector('.nav-toggle');
+    const menu = document.querySelector('#menu-principal');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menu.classList.toggle('is-open', !isOpen);
+    });
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('is-open');
+    }));
+
+    const photoTrack = document.querySelector('#photo-track');
+    const photoSlides = Array.from(photoTrack.querySelectorAll('.photo-slide'));
+    const photoCount = document.querySelector('#gallery-count');
+    const previousPhoto = document.querySelector('#gallery-prev');
+    const nextPhoto = document.querySelector('#gallery-next');
+
+    function currentPhotoIndex() {
+      const step = photoSlides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(photoTrack).gap);
+      return Math.max(0, Math.min(photoSlides.length - 1, Math.round(photoTrack.scrollLeft / step)));
+    }
+
+    function updateGalleryControls() {
+      const index = currentPhotoIndex();
+      photoCount.textContent = `Fotografia ${index + 1} de ${photoSlides.length}`;
+      previousPhoto.disabled = index === 0;
+      nextPhoto.disabled = index === photoSlides.length - 1;
+    }
+
+    function moveGallery(direction) {
+      const index = currentPhotoIndex();
+      photoSlides[Math.max(0, Math.min(photoSlides.length - 1, index + direction))].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    }
+
+    previousPhoto.addEventListener('click', () => moveGallery(-1));
+    nextPhoto.addEventListener('click', () => moveGallery(1));
+    photoTrack.addEventListener('scroll', updateGalleryControls, { passive: true });
+    window.addEventListener('resize', updateGalleryControls);
+
+    const photoLightbox = document.querySelector('#photo-lightbox');
+    const lightboxImage = document.querySelector('#lightbox-image');
+    const lightboxClose = document.querySelector('.lightbox-close');
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const image = event.target.closest('.photo-open img');
+      if (!image) return;
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      photoLightbox.showModal();
+    });
+
+    lightboxClose.addEventListener('click', () => photoLightbox.close());
+    photoLightbox.addEventListener('click', (event) => {
+      if (event.target === photoLightbox) photoLightbox.close();
+    });
+  </script>
+</body>
+</html>
